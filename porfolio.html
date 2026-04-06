@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<head>
+<title>Portfolio</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, sans-serif;
+}
+body{
+    background:#0c0f17;
+    color:#ffffff;
+}
+header{
+    position:sticky;
+    top:0;
+    background:#131722;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.4);
+}
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#4fc3f7;
+}
+nav a{
+    text-decoration:none;
+    margin:0 15px;
+    color:#dfe6e9;
+    font-weight:500;
+    transition:0.3s;
+}
+nav a:hover{
+    color:#4fc3f7;
+}
+.hero{
+    height:90vh;
+    display:flex;
+    align-items:center;
+    padding:60px;
+    background:linear-gradient(to right, #1a2333, #0c0f17);
+}
+.hero-text{
+    flex:1;
+}
+.hero h1{
+    font-size:48px;
+    font-weight:800;
+}
+.hero span{
+    color:#4fc3f7;
+}
+.hero p{
+    margin-top:10px;
+    font-size:20px;
+    opacity:0.8;
+}
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 25px;
+    background:#4fc3f7;
+    color:#000;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:6px;
+    transition:0.3s;
+}
+.btn:hover{
+    opacity:0.8;
+}
+.hero img{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #4fc3f7;
+    box-shadow:0 0 20px rgba(79,195,247,0.4);
+}
+section{
+    padding:70px 40px;
+    text-align:center;
+}
+h2{
+    font-size:32px;
+    margin-bottom:20px;
+    color:#4fc3f7;
+}
+.skills span{
+    display:inline-block;
+    background:#1f2633;
+    padding:10px 18px;
+    margin:8px;
+    border-radius:6px;
+    color:#4fc3f7;
+    border:1px solid #4fc3f7;
+    transition:0.3s;
+}
+.skills span:hover{
+    background:#4fc3f7;
+    color:#000;
+}
+.project-card{
+    width:80%;
+    margin:20px auto;
+    background:#131722;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+.project-card:hover{
+    transform:translateY(-5px);
+}
+footer{
+    background:#131722;
+    color:#4fc3f7;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MyPortfolio</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Hello, I'm <span>Asish</span></h1>
+        <p>AI/ML Student</p>
+        <a href="#projects" class="btn">View Projects</a>
+    </div>
+    <img src="https://i.imgur.com/4ZQZ4bC.jpeg" alt="profile">
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p style="max-width:650px;margin:auto;font-size:18px;opacity:0.9;">
+        I am an AI/ML student passionate about building intelligent systems and developing creative software solutions. I love exploring technology, solving problems, and developing real-world applications.
+    </p>
+</section>
+
+<section id="skills" class="skills">
+    <h2>Skills</h2>
+    <div>
+        <span>C</span>
+        <span>C++</span>
+        <span>Python</span>
+        <span>Java</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+        <h3>AI Project 1</h3>
+        <p>Describe your project here.</p>
+        <a href="#" class="btn">View</a>
+    </div>
+    <div class="project-card">
+        <h3>Website Project</h3>
+        <p>Describe your project here.</p>
+        <a href="#" class="btn">View</a>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: asishvarmauppalapati@gmail.com</p>
+    
+</section>
+
+
+</body>
+</html>

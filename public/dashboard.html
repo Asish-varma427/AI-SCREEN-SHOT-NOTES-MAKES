@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - AI Screenshot Notes Maker</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <span class="brand-icon">🧠</span>
+        <h1>AI Notes Maker</h1>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-ghost">🌙</button>
+        <button id="logoutButton" class="btn btn-danger">Logout</button>
+      </div>
+    </nav>
+
+    <main class="dashboard-main">
+      <div class="dashboard-grid">
+        <div class="panel control-panel">
+          <div class="panel-header">
+            <h2>Screenshot Detection</h2>
+            <span id="detectStatus" class="status-badge stopped">STOPPED</span>
+          </div>
+          <div class="control-actions">
+            <button id="startBtn" class="btn btn-primary">Start Detection</button>
+            <button id="stopBtn" class="btn btn-secondary">Stop Detection</button>
+          </div>
+          <div class="upload-section">
+            <label class="upload-btn">
+              📎 Upload Screenshot
+              <input id="screenshotInput" type="file" accept="image/*" />
+            </label>
+            <p class="upload-hint">Or paste an image from clipboard when active.</p>
+          </div>
+          <div class="mode-selector">
+            <label for="noteMode">AI Notes Mode</label>
+            <select id="noteMode">
+              <option value="short">Short Notes</option>
+              <option value="detailed">Detailed Notes</option>
+              <option value="exam">Exam Mode</option>
+            </select>
+          </div>
+          <div class="quick-actions">
+            <button id="copyText" class="btn btn-ghost">📋 Copy</button>
+            <button id="downloadTxt" class="btn btn-ghost">📄 TXT</button>
+            <button id="downloadPdf" class="btn btn-ghost">📕 PDF</button>
+            <button id="speakText" class="btn btn-ghost">🔊 Speak</button>
+          </div>
+          <div class="word-meaning-section">
+            <div class="word-meaning-controls">
+              <button id="startWordMeaning" class="btn btn-primary">Start Word Meaning Mode</button>
+              <button id="stopWordMeaning" class="btn btn-secondary">Stop Word Meaning Mode</button>
+            </div>
+            <div id="wordMeaningStatus" class="status-text">Word Meaning Mode: OFF</div>
+            <p class="instruction-text">Turn on Word Meaning Mode and select a word to see its meaning</p>
+          </div>
+          <div id="actionMessage" class="message-banner"></div>
+        </div>
+
+        <div class="panel notes-session-panel">
+          <div class="panel-header">
+            <h2>Notes Session Control</h2>
+            <span id="sessionStatus" class="status-badge inactive">INACTIVE</span>
+          </div>
+          <div class="session-controls">
+            <button id="startSession" class="btn btn-primary">Start New Notes Session</button>
+            <button id="finishSession" class="btn btn-danger" disabled>Finish Current Notes</button>
+            <button id="createNewNote" class="btn btn-secondary">Create New Note Now</button>
+          </div>
+          <div id="sessionInfo" class="session-info">
+            <p id="sessionMessage">No active notes session. Each screenshot will create a new note.</p>
+            <p id="currentNoteInfo" style="display: none;"></p>
+          </div>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-header">
+            <h2>Live Preview</h2>
+          </div>
+          <div class="preview-content">
+            <div class="preview-item">
+              <label>Extracted Text</label>
+              <textarea id="extractedText" readonly placeholder="Text will appear here after OCR..."></textarea>
+            </div>
+            <div class="preview-item">
+              <label>AI Summary</label>
+              <textarea id="noteSummary" readonly placeholder="AI-generated summary will appear here..."></textarea>
+            </div>
+            <div class="preview-grid">
+              <div class="preview-item">
+                <label>Key Concepts</label>
+                <div id="keyConcepts" class="tag-cloud"></div>
+              </div>
+              <div class="preview-item">
+                <label>YouTube Topic</label>
+                <div id="youtubeTopic" class="topic-card"></div>
+              </div>
+            </div>
+            <button id="saveNote" class="btn btn-primary btn-full">Save Note</button>
+          </div>
+        </div>
+
+        <div class="panel quiz-panel">
+          <div class="panel-header">
+            <h2>Generated Quiz</h2>
+          </div>
+          <div id="quizArea" class="quiz-content"></div>
+        </div>
+
+        <div class="panel notes-panel">
+          <div class="panel-header">
+            <h2>Saved Notes</h2>
+            <input id="searchInput" type="search" placeholder="Search notes..." />
+          </div>
+          <div id="notesList" class="notes-grid"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="hoverPopup" class="hover-popup"></div>
+    <div id="wordMeaningPopup" class="word-meaning-popup">
+      <div class="word-meaning-content">
+        <div class="word-meaning-header">
+          <h3 id="wordMeaningTitle"></h3>
+          <button id="closeWordMeaning" class="close-btn">×</button>
+        </div>
+        <div class="word-meaning-body">
+          <div class="word-meaning-item">
+            <strong>Part of Speech:</strong> <span id="wordMeaningPos"></span>
+          </div>
+          <div class="word-meaning-item">
+            <strong>Definition:</strong> <span id="wordMeaningDefinition"></span>
+          </div>
+          <div class="word-meaning-item" id="wordMeaningExampleContainer">
+            <strong>Example:</strong> <span id="wordMeaningExample"></span>
+          </div>
+        </div>
+        <div class="word-meaning-actions">
+          <button id="speakWordMeaning" class="btn btn-ghost">🔊 Speak</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-/ezhShvNtsZ6xDY61AQFd/LVAyqNPO4sGdB5aQyUhG+Bcnlr0tBKCW6LzW9fy6Hk1TnbPUMoAdbVAn19sucuVg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

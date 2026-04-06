@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - AI Screenshot Notes Maker</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-container">
+      <div class="auth-hero">
+        <div class="hero-content">
+          <div class="hero-logo">
+            <span class="logo-icon">🧠</span>
+            <h1>AI Notes Maker</h1>
+          </div>
+          <h2>Join the AI Study Revolution</h2>
+          <p>Create your account and unlock intelligent note-taking powered by AI.</p>
+          <ul class="feature-list">
+            <li>🔒 Secure authentication</li>
+            <li>💡 AI-generated insights</li>
+            <li>📚 Unlimited note storage</li>
+            <li>🚀 Free to start</li>
+            <li>🎯 Smart learning tools</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-form-section">
+        <div class="auth-card">
+          <div class="brand-header">
+            <h2>Create Account</h2>
+            <p>Get started with AI Screenshot Notes</p>
+          </div>
+          <form id="signupForm" class="auth-form">
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <input id="signupName" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">Email Address</label>
+              <input id="signupEmail" type="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input id="signupPassword" type="password" placeholder="Create a strong password" required minlength="6" />
+            </div>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <div id="formMessage" class="form-message"></div>
+          </form>
+          <div class="auth-footer">
+            <p>Already have an account? <a href="index.html" class="link-primary">Sign in</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
+
